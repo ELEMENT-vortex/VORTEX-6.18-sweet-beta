@@ -1,0 +1,79 @@
+# VORTEX · Linux 6.18 para Redmi Note 10 Pro (sweet) · betas
+
+Kernel **Linux 6.18** (Android GKI `android17-6.18`) en lugar del 4.14 de siempre. Aquí solo están los archivos para instalar.
+
+> ⚠️ **Es una beta.** Puede no arrancar en tu ROM. Haz antes tu propia copia de **Boot** y **DTBO** en el recovery.
+
+## Descargas
+
+| Tu ROM | Archivo | Estado |
+|---|---|---|
+| **AOSP** (LineageOS, RR, crDroid, Evolution X, PixelOS…) y ports con **vendor AOSP** | [**VORTEX-618-sweet-1.0-beta7.zip**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261223/VORTEX-618-sweet-1.0-beta7.zip) | ✅ Probada en un port de ColorOS (Android 17) con vendor AOSP |
+| **MIUI, HyperOS** y ports con **vendor de MIUI** | [**VORTEX-618-sweet-1.0-miui1-p3-miui.zip**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261223/VORTEX-618-sweet-1.0-miui1-p3-miui.zip) | 🧪 **Experimental: todavía no ha arrancado en ningún teléfono** |
+
+Lo que decide es el **vendor**, no el aspecto del sistema. Si no sabes cuál lleva tu port, pregunta a quien lo hizo.
+
+| Para los informes | |
+|---|---|
+| [VORTEX-618-sweet-recoger-fallos.zip](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261223/VORTEX-618-sweet-recoger-fallos.zip) | Si no arranca: guarda por qué. No cambia nada del teléfono |
+| [test_profundo.sh](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261223/test_profundo.sh) · [test_swet.sh](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261223/test_swet.sh) | Si arranca pero algo falla |
+| [SHA256SUMS.txt](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261223/SHA256SUMS.txt) | Huellas para comprobar la descarga |
+
+## Requisitos
+
+- Redmi Note 10 Pro **sweet** (M2101K6G / M2101K6R). El Pro Max (sweetin) no está probado.
+- Bootloader desbloqueado y recovery **OrangeFox** o **TWRP**.
+- El root es **FinaSU** y ya va dentro del kernel; solo falta instalar su app. Si tienes Magisk, desinstálalo antes (app de Magisk → «Restaurar imágenes»).
+
+## Instalar
+
+1. En el recovery, haz copia de seguridad de **Boot** y **DTBO** y guárdala también en el PC.
+2. Copia el zip de tu tipo de ROM en **Descargas**.
+3. Recovery → Instalar → el zip → reiniciar. El primer arranque tarda más.
+
+**Para volver atrás:** restaura tu copia de Boot y DTBO desde el recovery.
+
+## Si no arranca
+
+1. Fíjate dónde se queda: logo de Redmi, animación de la ROM, pantalla negra o bucle.
+2. Entra al recovery (encendido + subir volumen).
+3. Instala `VORTEX-618-sweet-recoger-fallos.zip`.
+4. Restaura tu copia de Boot y DTBO y reinicia.
+5. Envía el archivo `VORTEX-fallo-….txt` que deja en Descargas, con el nombre de tu ROM.
+
+## Si arranca pero algo falla
+
+Copia los dos `.sh` en Descargas. En Termux, con root:
+
+```
+su -c sh /sdcard/Download/test_profundo.sh "lo que falló"
+```
+
+Tarda unos 6 minutos y hace una foto y un vídeo corto. No toques el teléfono hasta que termine. Envía el `test_profundo-….txt` que deja en Descargas.
+
+## Fallos conocidos
+
+- USB con el PC: a veces se pierde la conexión al minuto de arrancar. Vuelve al quitar y poner el cable.
+- 1.0-beta7: si el módem se cae, puede seguir cayendo hasta reiniciar el teléfono. Se corrige en la siguiente beta.
+- Vídeo 4K: puede salir dañado o girado al exportarlo.
+- Puede calentarse más que el 4.14 con la cámara o la pantalla encendida.
+- No funcionan: auriculares con cable (3,5 mm), radio FM y «Ok Google» con la pantalla apagada.
+- Llamadas en manos libres: puede haber eco.
+
+---
+
+## English
+
+**Linux 6.18** kernel (Android GKI `android17-6.18`) for the Redmi Note 10 Pro (**sweet**). This repository only holds the flashable beta files.
+
+> ⚠️ **Beta.** It may not boot on your ROM. Back up **Boot** and **DTBO** in recovery first.
+
+- **AOSP ROMs and ports with an AOSP vendor:** `VORTEX-618-sweet-1.0-beta7.zip`. Tested on a ColorOS port (Android 17) with an AOSP vendor.
+- **MIUI, HyperOS and ports with a MIUI vendor:** `VORTEX-618-sweet-1.0-miui1-p3-miui.zip`. **Experimental: it has not booted on any phone yet.**
+- What matters is the **vendor**, not how the system looks.
+
+**Install:** back up Boot and DTBO → recovery (OrangeFox or TWRP) → Install → the zip for your ROM → reboot. FinaSU root is built in; remove Magisk first.
+
+**Go back:** restore your Boot and DTBO backup.
+
+**If it does not boot:** note where it stops, enter recovery, flash `VORTEX-618-sweet-recoger-fallos.zip` (it changes nothing), restore your backup, and send the `VORTEX-fallo-….txt` file from Download with your ROM name.
