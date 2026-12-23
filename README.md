@@ -11,6 +11,8 @@ Kernel **Linux 6.18** (Android GKI `android17-6.18`) en lugar del 4.14 de siempr
 | **AOSP** (LineageOS, RR, crDroid, Evolution X, PixelOS…) y ports con **vendor AOSP** | [**VORTEX-618-sweet-1.0-beta7.zip**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261223/VORTEX-618-sweet-1.0-beta7.zip) | ✅ Probada en un port de ColorOS (Android 17) con vendor AOSP |
 | **MIUI, HyperOS** y ports con **vendor de MIUI** | [**VORTEX-618-sweet-1.0-miui-beta1.zip**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261223/VORTEX-618-sweet-1.0-miui-beta1.zip) | 🧪 **Experimental: todavía no ha arrancado en ningún teléfono** |
 
+> 🔄 **La beta7 se actualizó el 23/12.** Corrige los ports que se reiniciaban en bucle cuando había módulos de root instalados. El nombre no cambia: si no te arrancaba, vuelve a descargarla. Si ya te funciona, no hace falta cambiarla. Este arreglo está comprobado en simulación y pendiente de confirmar en un teléfono.
+
 Lo que decide es el **vendor**, no el aspecto del sistema. Si no sabes cuál lleva tu port, pregunta a quien lo hizo.
 
 | Además | |
@@ -76,6 +78,7 @@ FinaSU es de sus autores y se publica con licencia GPL-3.0: [código fuente de l
 - **AOSP ROMs and ports with an AOSP vendor:** `VORTEX-618-sweet-1.0-beta7.zip`. Tested on a ColorOS port (Android 17) with an AOSP vendor.
 - **MIUI, HyperOS and ports with a MIUI vendor:** `VORTEX-618-sweet-1.0-miui-beta1.zip`. **Experimental: it has not booted on any phone yet.**
 - What matters is the **vendor**, not how the system looks.
+- **beta7 was updated on Dec 23** (same name): it fixes ports that boot-looped when root modules were installed. Download it again if it did not boot for you; otherwise there is no need. Verified in simulation, not yet confirmed on a phone.
 
 **Install:** back up Boot and DTBO → recovery (OrangeFox or TWRP) → Install → the zip for your ROM → reboot. then install `FinaSU_v2.0.2_33394-release.apk`. Root is built into the kernel, so **use this APK version and do not update it**. Remove Magisk first.
 
