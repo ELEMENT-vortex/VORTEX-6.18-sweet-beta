@@ -8,8 +8,8 @@ Kernel **Linux 6.18** (Android GKI `android17-6.18`) en lugar del 4.14 de siempr
 
 | Tu ROM | Archivo | Estado |
 |---|---|---|
-| **AOSP** (LineageOS, RR, crDroid, Evolution X, PixelOS…) y ports con **vendor AOSP** | [**VORTEX-618-sweet-1.0-beta9.zip**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261225/VORTEX-618-sweet-1.0-beta9.zip) | ✅ Probada en un port de ColorOS (Android 17) con vendor AOSP |
-| **MIUI, HyperOS** y ports con **vendor de MIUI** | [**VORTEX-618-sweet-1.0-miui-beta2.zip**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261225/VORTEX-618-sweet-1.0-miui-beta2.zip) | 🧪 **Experimental.** La base ya arranca en HyperOS 4 (Android 17) con vendor de MIUI, con WiFi y señal (con la beta1). La beta2 es esa misma base con más arreglos; falta confirmarla en un teléfono |
+| **AOSP** (LineageOS, RR, crDroid, Evolution X, PixelOS…) y ports con **vendor AOSP** | [**VORTEX-618-sweet-1.0-beta10.zip**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261227/VORTEX-618-sweet-1.0-beta10.zip) | ✅ Probada en un port de ColorOS (Android 17) con vendor AOSP |
+| **MIUI, HyperOS** y ports con **vendor de MIUI** | [**VORTEX-618-sweet-1.0-miui-beta3.zip**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261227/VORTEX-618-sweet-1.0-miui-beta3.zip) | 🧪 **Experimental.** La base ya arrancó en HyperOS 4 (Android 17) con vendor de MIUI, con la beta1. La beta3 corrige por qué no arrancaba en HyperOS 4.0.100.1; comprobado en un simulador con esa ROM, falta confirmarla en un teléfono |
 
 > Las betas anteriores siguen en [Releases](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases).
 
@@ -17,28 +17,28 @@ Lo que decide es el **vendor**, no el aspecto del sistema. Si no sabes cuál lle
 
 | Además | |
 |---|---|
-| [**FinaSU_v2.0.2_33394-release.apk**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261225/FinaSU_v2.0.2_33394-release.apk) | App de root. Hace falta en las dos versiones |
-| [VORTEX-618-sweet-recoger-fallos.zip](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261225/VORTEX-618-sweet-recoger-fallos.zip) | Si no arranca: guarda por qué. No cambia nada del teléfono |
-| [test_profundo.sh](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261225/test_profundo.sh) · [test_swet.sh](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261225/test_swet.sh) | Si arranca pero algo falla |
-| [SHA256SUMS.txt](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261225/SHA256SUMS.txt) | Huellas para comprobar la descarga |
+| [**FinaSU_v2.0.2_33394-release.apk**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261227/FinaSU_v2.0.2_33394-release.apk) | App de root. Hace falta en las dos versiones |
+| [VORTEX-618-sweet-recoger-fallos.zip](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261227/VORTEX-618-sweet-recoger-fallos.zip) | Si no arranca: guarda por qué. No cambia nada del teléfono |
+| [test_profundo.sh](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261227/test_profundo.sh) · [test_swet.sh](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261227/test_swet.sh) | Si arranca pero algo falla |
+| [SHA256SUMS.txt](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261227/SHA256SUMS.txt) | Huellas para comprobar la descarga |
 
-## Novedades de la 1.0-beta9 (AOSP)
+## Novedades de la 1.0-beta10 (AOSP)
 
-- **Reinicios:** el almacenamiento ya no pierde la alimentación cuando el teléfono duerme, lo que podía reiniciarlo solo al despertar.
-- **Memoria:** unos 80 MB más libres, y las apps que llevan una hora sin usarse ocupan bastante menos. Pensado sobre todo para los de **6 GB**; medido en uno de 8 GB y simulando 6 GB.
-- **Pantalla siempre encendida (AOD):** la pantalla ya no se queda en negro. Mientras está puesta, el teléfono gasta algo más.
-- **Pantalla:** si se cuelga, se recupera sola. Comprobado solo con un fallo provocado.
-- **Vídeo 4K y visor de QR:** no salen girados, tampoco a 120 Hz.
-- **Auriculares de cable (3,5 mm):** primera versión con sonido por el conector. **Sin probar con unos auriculares reales**: cuéntanos si se oyen y si va el micrófono.
-- **Voltajes** de WiFi, sonido, pantalla y almacenamiento iguales a los del kernel de Xiaomi.
+- **Almacenamiento más rápido:** la memoria interna lee a unos **395 MB/s**; antes, a 236 (medido en nuestro teléfono). Usa las mismas velocidades que el kernel de Xiaomi.
+- **Fallos al dormir:** corregidos tres, en los datos móviles (podía colgar el teléfono), los auriculares y los vídeos en pausa.
+- **Si el kernel se cuelga, el teléfono se reinicia solo** (como mucho en un minuto) y casi siempre deja escrito qué falló en `Descargas/VORTEX-cajanegra/`. Antes se quedaba congelado o no dejaba rastro.
+- **MicroSD y memoria interna:** reintentan al despertar si no contestan a la primera. **Cuéntanos** si la tarjeta sigue ahí después de una noche.
+- **Auriculares de cable (3,5 mm):** corregidos el volumen (saturaba) y unos cortes de 1 o 2 segundos. **Falta confirmarlo con más auriculares:** cuéntanos cómo se oyen y si va el micrófono.
+- **Más fluido al tocar:** la gráfica sube antes al empezar cada gesto.
+- **Más ROMs:** el instalador respeta las que necesitan SELinux permisivo, y el kernel acepta opciones antiguas de `/data` que impedían arrancar.
+- **Informes más privados:** ya no llevan el número de serie ni la dirección completa del router.
 
-## Novedades de la 1.0-miui-beta2 (MIUI, HyperOS)
+## Novedades de la 1.0-miui-beta3 (MIUI, HyperOS)
 
-- **Todo lo de la 1.0-beta9**, incluida la memoria.
-- **Lo de la 1.0-beta8 que le faltaba:** el WiFi vuelve solo tras una caída del módem y despierta al teléfono para las notificaciones, vídeos en horizontal girados por hardware, porcentaje de batería más exacto y NoMount de FinaSU integrado.
-- **Carga:** se para un servicio de MIUI que repetía un error sin fin.
+- **Todo lo de la 1.0-beta10.**
+- **HyperOS 4.0.100.1:** corregido el fallo del instalador que le impedía arrancar. Al instalar debe decir «Esta ROM pide SELinux permisivo: se respeta».
 
-`recoger-fallos.zip`, `test_swet.sh` y `test_profundo.sh` también se actualizaron: ahora miden la memoria, dicen por qué se cerraron las apps y guardan el motivo de cada apagado. **Descárgalos otra vez.**
+`recoger-fallos.zip`, `test_swet.sh` y `test_profundo.sh` también cambiaron. **Descárgalos otra vez.**
 
 ## Requisitos
 
@@ -51,7 +51,7 @@ Lo que decide es el **vendor**, no el aspecto del sistema. Si no sabes cuál lle
 
 1. En el recovery, haz copia de seguridad de **Boot** y **DTBO** y guárdala también en el PC.
 2. Copia en **Descargas** el zip de tu tipo de ROM y el APK de FinaSU.
-3. Recovery → Instalar → el zip → reiniciar. El primer arranque tarda más.
+3. Recovery → Instalar → el zip → reiniciar. **Espera 5 minutos sin tocar nada**: el logo puede tardar.
 4. Instala la app **FinaSU**. Debe decir *Funcionando · Built-In*.
 
 **Para volver atrás:** restaura tu copia de Boot y DTBO desde el recovery.
@@ -76,8 +76,10 @@ Tarda unos 6 minutos y hace una foto y un vídeo corto. No toques el teléfono h
 
 ## Fallos conocidos
 
+- **Cuelgues y reinicios:** algunos teléfonos todavía pueden congelarse o reiniciarse solos, jugando o con la pantalla apagada. Es lo principal que buscamos. Si se queda congelado, mantén **encendido** unos 7 segundos. Después envía el archivo más reciente de `Descargas/VORTEX-cajanegra/` y di si llevabas el **Bluetooth** encendido y si estaba **cargando**.
+- 1.0-miui-beta2: no arranca en HyperOS 4.0.100.1. Corregido en la beta3.
 - USB con el PC: a veces se pierde la conexión al minuto de arrancar. Vuelve al quitar y poner el cable o al usar otro puerto.
-- 1.0-beta8 y anteriores: el teléfono puede reiniciarse solo al despertar, y la pantalla quedarse en negro con el AOD. Corregido en la beta9.
+- 1.0-beta8 y anteriores: la pantalla puede quedarse en negro con el AOD. Corregido en la beta9.
 - 1.0-beta7 y anteriores: si el módem se cae, puede seguir cayendo hasta reiniciar el teléfono. Corregido en la beta8.
 - 1.0-beta7 y 1.0-miui-beta1: el motor de montaje **NoMount** de FinaSU puede reiniciar el teléfono. Déjalo en Automático (FinaSU → Ajustes → Folk Mount).
 - Apps o descargas que se pausan en segundo plano: prueba a desactivar «Suspender ejecución de apps en caché» en Opciones de desarrollador y reinicia.
@@ -95,15 +97,23 @@ FinaSU es de sus autores y se publica con licencia GPL-3.0: [código fuente de l
 
 > ⚠️ **Beta.** It may not boot on your ROM. Back up **Boot** and **DTBO** in recovery first.
 
-- **AOSP ROMs and ports with an AOSP vendor:** `VORTEX-618-sweet-1.0-beta9.zip`. Tested on a ColorOS port (Android 17) with an AOSP vendor.
-- **MIUI, HyperOS and ports with a MIUI vendor:** `VORTEX-618-sweet-1.0-miui-beta2.zip`. **Experimental:** the base already boots on HyperOS 4 (Android 17) with a MIUI vendor, with Wi-Fi and signal (beta1). Beta2 is the same base with more fixes and still needs to be confirmed on a phone.
+- **AOSP ROMs and ports with an AOSP vendor:** `VORTEX-618-sweet-1.0-beta10.zip`. Tested on a ColorOS port (Android 17) with an AOSP vendor.
+- **MIUI, HyperOS and ports with a MIUI vendor:** `VORTEX-618-sweet-1.0-miui-beta3.zip`. **Experimental:** the base has booted on HyperOS 4 (Android 17) with a MIUI vendor (beta1). Beta3 fixes why it did not boot on HyperOS 4.0.100.1; checked in a simulator with that ROM, still to be confirmed on a phone.
 - What matters is the **vendor**, not how the system looks.
-- **New in beta9 (AOSP):** storage keeps its power during sleep (it could reboot the phone on wake-up); about 80 MB more free RAM and stronger compression for apps idle for an hour, aimed at 6 GB phones; no more black screen with always-on display; a hung panel recovers by itself (tested with a forced fault only); 4K video and QR viewfinder are no longer rotated; first version of 3.5 mm headphone audio (**not tested with real headphones yet**).
-- **New in MIUI beta2:** everything in beta9, plus the beta8 changes it was missing (Wi-Fi recovery and wake-up, hardware video rotation, battery level, built-in NoMount) and an endless charging-service error is gone.
+- **New in beta10 (AOSP):** faster internal storage (about 395 MB/s reads, up from 236 on our phone); three faults while going to sleep fixed: mobile data (it could hang the phone), headphones and paused video; if the kernel hangs, the phone now reboots by itself within a minute and usually saves the reason in `Download/VORTEX-cajanegra/`; microSD and storage retry on wake-up; 3.5 mm headphone volume and dropouts fixed (please confirm with your headphones); quicker GPU response to touch; support for ROMs that need permissive SELinux.
+- **New in MIUI beta3:** everything in beta10, plus the installer bug that stopped HyperOS 4.0.100.1 from booting. The installer must say «Esta ROM pide SELinux permisivo: se respeta».
 - The log scripts and `recoger-fallos.zip` were updated too: download them again.
 
-**Install:** back up Boot and DTBO → recovery (OrangeFox or TWRP) → Install → the zip for your ROM → reboot. Then install `FinaSU_v2.0.2_33394-release.apk`. Root is built into the kernel, so **use this APK version and do not update it**. Remove Magisk first.
+**Install:** back up Boot and DTBO → recovery (OrangeFox or TWRP) → Install → the zip for your ROM → reboot and wait 5 minutes. Then install `FinaSU_v2.0.2_33394-release.apk`. Root is built into the kernel, so **use this APK version and do not update it**. Remove Magisk first.
 
 **Go back:** restore your Boot and DTBO backup.
 
 **If it does not boot:** note where it stops, enter recovery, flash `VORTEX-618-sweet-recoger-fallos.zip` (it changes nothing), restore your backup, and send the `VORTEX-fallo-….txt` file from Download with your ROM name.
+
+**Known issues**
+
+- **Hangs and reboots:** some phones can still freeze or reboot by themselves, while gaming or with the screen off. If it stays frozen, hold **power** for about 7 seconds. Then send the newest file from `Download/VORTEX-cajanegra/` and tell us whether **Bluetooth** was on and whether it was **charging**.
+- USB to a PC may drop about a minute after booting. Replug the cable or use another port.
+- It can run warmer than the 4.14 kernel with the camera or the screen on.
+- Not working: FM radio and "Ok Google" with the screen off. Speakerphone calls may have echo.
+- If apps or downloads pause in the background, turn off "Suspend execution for cached apps" in Developer options and reboot.
