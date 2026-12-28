@@ -9,7 +9,7 @@ Kernel **Linux 6.18** (Android GKI `android17-6.18`) en lugar del 4.14 de siempr
 | Tu ROM | Archivo | Estado |
 |---|---|---|
 | **AOSP** (LineageOS, RR, crDroid, Evolution X, PixelOS…) y ports con **vendor AOSP** | [**VORTEX-618-sweet-1.0-beta11.zip**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261228/VORTEX-618-sweet-1.0-beta11.zip) | ✅ Probada en un port de ColorOS (Android 17) con vendor AOSP |
-| **MIUI, HyperOS** y ports con **vendor de MIUI** | [**VORTEX-618-sweet-1.0-miui-beta3.zip**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261227/VORTEX-618-sweet-1.0-miui-beta3.zip) | 🧪 **Experimental.** La base ya arrancó en HyperOS 4 (Android 17) con vendor de MIUI, con la beta1. La beta3 corrige por qué no arrancaba en HyperOS 4.0.100.1; comprobado en un simulador con esa ROM, falta confirmarla en un teléfono. **Todavía no lleva lo nuevo de la beta11** |
+| **MIUI, HyperOS** y ports con **vendor de MIUI** | [**VORTEX-618-sweet-1.0-miui-beta4.zip**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261228/VORTEX-618-sweet-1.0-miui-beta4.zip) | 🧪 **Experimental.** La base ya arrancó en HyperOS 4 (Android 17) con vendor de MIUI, con la beta1. La beta4 lleva el mismo kernel que la 1.0-beta11; comprobada en un simulador con HyperOS 4.0.100.1, falta confirmarla en un teléfono |
 
 > Las betas anteriores siguen en [Releases](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases).
 
@@ -17,33 +17,34 @@ Lo que decide es el **vendor**, no el aspecto del sistema. Si no sabes cuál lle
 
 | Además | |
 |---|---|
-| [**FinaSU_v2.2.1_33463-release.apk**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261228/FinaSU_v2.2.1_33463-release.apk) | App de root para la **1.0-beta11** |
-| [**FinaSU_v2.0.2_33394-release.apk**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261227/FinaSU_v2.0.2_33394-release.apk) | App de root para la **1.0-miui-beta3** |
+| [**FinaSU_v2.2.1_33463-release.apk**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261228/FinaSU_v2.2.1_33463-release.apk) | App de root. Hace falta en las dos versiones |
 | [VORTEX-618-sweet-recoger-fallos.zip](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261228/VORTEX-618-sweet-recoger-fallos.zip) | Si no arranca: guarda por qué. No cambia nada del teléfono |
 | [test_profundo.sh](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261228/test_profundo.sh) · [test_swet.sh](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261228/test_swet.sh) | Si arranca pero algo falla |
-| [SHA256SUMS.txt](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261228/SHA256SUMS.txt) | Huellas de la 1.0-beta11 para comprobar la descarga |
+| [SHA256SUMS.txt](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261228/SHA256SUMS.txt) | Huellas para comprobar la descarga |
 
-## Novedades de la 1.0-beta11 (AOSP)
+## Novedades de la 1.0-beta11 (AOSP) y la 1.0-miui-beta4 (MIUI, HyperOS)
 
-- **SUSFS v2.4.0** y **FinaSU 2.2.1** dentro del kernel. Instala la app FinaSU de aquí, aunque ya tuvieras una, y **ábrela una vez**.
+Las dos llevan el mismo kernel. Todos los cambios desde la 1.0-beta10:
+
+- **Vídeo:** ya no se rompe al salir de la app y volver. La memoria que usa se limpia como en el kernel 4.14.
+- **Cámara:** el mismo arreglo de memoria; podía usar medidas viejas de luz y enfoque.
 - **Colores oscuros a 120 Hz:** corregidos. Después de poner 120 Hz, espera 5 segundos y bloquea y desbloquea una vez.
 - **Cambiar de Hz:** ya no parpadea al pasar de 60 a 90 ni al subir a 120.
-- **Vídeos:** ya no se rompen al salir de la app y volver.
-- **Batería:** el porcentaje ya no baja de más tras un uso fuerte.
 - **Líneas oscuras al bloquear la pantalla:** arreglo añadido. **Falta que lo confirmes.**
-- **Auriculares de cable (3,5 mm) y pantallas táctiles de recambio:** más arreglos. **Falta que los confirmes.**
+- **Batería:** el porcentaje ya no baja de más justo después de un uso fuerte.
+- **Auriculares de cable (3,5 mm):** quitada la protección que los dejaba mudos. **Falta que lo confirmes.**
+- **Pantallas táctiles de recambio:** si el chip no contesta, se reinicia, y se aceptan otros modelos. **Falta que lo confirmes.**
+- **Estabilidad:** corregido un cuelgue posible en las líneas que comparten los dos chips táctiles.
+- **Root:** **SUSFS v2.4.0** y **FinaSU 2.2.1** dentro del kernel. Corrige órdenes de root que en la 2.0.2 estaban cambiadas. Instala la app FinaSU de aquí, aunque ya tuvieras una, y **ábrela una vez**.
 - **Instalador, `recoger-fallos.zip` y los `.sh`:** en español y en inglés, y explican cada paso. **Descárgalos otra vez.**
 
-## Novedades de la 1.0-miui-beta3 (MIUI, HyperOS)
-
-- **Todo lo de la [1.0-beta10](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/tag/beta-20261227).**
-- **HyperOS 4.0.100.1:** corregido el fallo del instalador que le impedía arrancar. Al instalar debe decir «Esta ROM pide SELinux permisivo: se respeta».
+En HyperOS 4.0.100.1, al instalar debe decir «Esta ROM pide SELinux permisivo: se respeta».
 
 ## Requisitos
 
 - Redmi Note 10 Pro **sweet** (M2101K6G / M2101K6R). El Pro Max (sweetin) no está probado.
 - Bootloader desbloqueado y recovery **OrangeFox** o **TWRP**.
-- El root es **FinaSU** y ya va dentro del kernel; solo falta instalar su app. **Usa el APK de aquí y no lo actualices**: 2.2.1 con la beta11 y 2.0.2 con la MIUI beta3. La app tiene que ser de la misma versión que el kernel.
+- El root es **FinaSU** y ya va dentro del kernel; solo falta instalar su app. **Usa el APK de aquí (2.2.1) y no lo actualices**: la app tiene que ser de la misma versión que el kernel.
 - Si tienes Magisk, desinstálalo antes (app de Magisk → «Restaurar imágenes»).
 
 ## Instalar
@@ -77,7 +78,7 @@ Tarda unos 6 minutos y hace una foto y un vídeo corto. No toques el teléfono h
 
 - **Cuelgues y reinicios:** algunos teléfonos todavía pueden congelarse o reiniciarse solos, jugando o con la pantalla apagada. Es lo principal que buscamos. Si se queda congelado, mantén **encendido** unos 7 segundos. Después envía el archivo más reciente de `Descargas/VORTEX-cajanegra/` y di si llevabas el **Bluetooth** encendido y si estaba **cargando**.
 - Al salir de 120 Hz puede verse un parpadeo breve. Es el cambio de color de la pantalla.
-- 1.0-beta10 y 1.0-miui-beta3: colores oscuros a 120 Hz, vídeos que se rompen al volver a la app y porcentaje de batería que baja de más. Corregido en la beta11.
+- 1.0-beta10 y 1.0-miui-beta3: colores oscuros a 120 Hz, vídeos que se rompen al volver a la app y porcentaje de batería que baja de más. Corregido en la 1.0-beta11 y la 1.0-miui-beta4.
 - 1.0-miui-beta2: no arranca en HyperOS 4.0.100.1. Corregido en la beta3.
 - USB con el PC: a veces se pierde la conexión al minuto de arrancar. Vuelve al quitar y poner el cable o al usar otro puerto.
 - 1.0-beta8 y anteriores: la pantalla puede quedarse en negro con el AOD. Corregido en la beta9.
@@ -88,7 +89,7 @@ Tarda unos 6 minutos y hace una foto y un vídeo corto. No toques el teléfono h
 - No funcionan: radio FM y «Ok Google» con la pantalla apagada.
 - Llamadas en manos libres: puede haber eco.
 
-FinaSU es de sus autores y se publica con licencia GPL-3.0: código fuente de la [2.2.1](https://github.com/LyraVoid/FinaSU/tree/v2.2.1) y de la [2.0.2](https://github.com/LyraVoid/FinaSU/tree/v2.0.2).
+FinaSU es de sus autores y se publica con licencia GPL-3.0: [código fuente de la 2.2.1](https://github.com/LyraVoid/FinaSU/tree/v2.2.1).
 
 ---
 
@@ -99,20 +100,23 @@ FinaSU es de sus autores y se publica con licencia GPL-3.0: código fuente de la
 > ⚠️ **Beta.** It may not boot on your ROM. Back up **Boot** and **DTBO** in recovery first.
 
 - **AOSP ROMs and ports with an AOSP vendor:** [`VORTEX-618-sweet-1.0-beta11.zip`](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261228/VORTEX-618-sweet-1.0-beta11.zip). Tested on a ColorOS port (Android 17) with an AOSP vendor.
-- **MIUI, HyperOS and ports with a MIUI vendor:** [`VORTEX-618-sweet-1.0-miui-beta3.zip`](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261227/VORTEX-618-sweet-1.0-miui-beta3.zip). **Experimental, without the beta11 changes yet:** the base has booted on HyperOS 4 (Android 17) with a MIUI vendor (beta1). Beta3 fixes why it did not boot on HyperOS 4.0.100.1; checked in a simulator with that ROM, still to be confirmed on a phone.
+- **MIUI, HyperOS and ports with a MIUI vendor:** [`VORTEX-618-sweet-1.0-miui-beta4.zip`](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261228/VORTEX-618-sweet-1.0-miui-beta4.zip). **Experimental:** the base has booted on HyperOS 4 (Android 17) with a MIUI vendor (beta1). Beta4 has the same kernel as beta11; checked in a simulator with HyperOS 4.0.100.1, still to be confirmed on a phone.
 - What matters is the **vendor**, not how the system looks.
-- **New in beta11 (AOSP):**
-  - SUSFS v2.4.0 and FinaSU 2.2.1 built in. Install the FinaSU app from here, even if you already had one, and open it once.
+- **New in beta11 (AOSP) and MIUI beta4** (same kernel, every change since beta10):
+  - Video no longer breaks when you leave the app and come back: its memory is flushed like on the 4.14 kernel.
+  - Camera: same memory fix; it could use old light and focus data.
   - Dark colours at 120 Hz fixed. After switching to 120 Hz, wait 5 seconds, then lock and unlock once.
   - No more flicker when going from 60 to 90 Hz or up to 120 Hz.
-  - Videos no longer break when you leave the app and come back.
-  - Battery percentage no longer drops too much after heavy use.
-  - Dark lines when locking the screen, 3.5 mm headphones and replacement touch screens: fixes added, please confirm.
-  - Installer, log zip and scripts now in English, explaining each step.
-- **New in MIUI beta3:** everything in [beta10](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/tag/beta-20261227), plus the installer bug that stopped HyperOS 4.0.100.1 from booting. The installer must say «Esta ROM pide SELinux permisivo: se respeta».
-- The log scripts and `recoger-fallos.zip` were updated too: download them again.
+  - Dark lines when locking the screen: fix added, **please confirm**.
+  - Battery percentage no longer drops too much right after heavy use.
+  - 3.5 mm headphones: the protection that muted them is now off, **please confirm**.
+  - Replacement touch screens: the chip is reset if it does not answer, and other models are accepted, **please confirm**.
+  - Stability: fixed a possible crash in the lines shared by the two touch chips.
+  - Root: SUSFS v2.4.0 and FinaSU 2.2.1 built in, which fixes root calls that were swapped in 2.0.2. Install the FinaSU app from here, even if you already had one, and open it once.
+  - Installer, log zip and scripts are now in English too, explaining each step. Download them again.
+- On HyperOS 4.0.100.1 the installer must say that the ROM asks for permissive SELinux and that it is kept.
 
-**Install:** back up Boot and DTBO → recovery (OrangeFox or TWRP) → Install → the zip for your ROM → reboot and wait 5 minutes. Then install the FinaSU app and open it once: [`FinaSU_v2.2.1_33463-release.apk`](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261228/FinaSU_v2.2.1_33463-release.apk) for beta11, [`FinaSU_v2.0.2_33394-release.apk`](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261227/FinaSU_v2.0.2_33394-release.apk) for MIUI beta3. Root is built into the kernel, so **use the matching APK and do not update it**. Remove Magisk first.
+**Install:** back up Boot and DTBO → recovery (OrangeFox or TWRP) → Install → the zip for your ROM → reboot and wait 5 minutes. Then install [`FinaSU_v2.2.1_33463-release.apk`](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261228/FinaSU_v2.2.1_33463-release.apk) and open it once. Root is built into the kernel, so **use this APK version and do not update it**. Remove Magisk first.
 
 **Go back:** restore your Boot and DTBO backup.
 
