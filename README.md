@@ -58,11 +58,12 @@ En HyperOS 4.0.100.1, al instalar debe decir «Esta ROM pide SELinux permisivo: 
 
 ## Si no arranca
 
-1. Fíjate dónde se queda: logo de Redmi, animación de la ROM, pantalla negra o bucle.
-2. Entra al recovery (encendido + subir volumen).
-3. Instala `VORTEX-618-sweet-recoger-fallos.zip`.
-4. Restaura tu copia de Boot y DTBO y reinicia.
-5. Envía el archivo `VORTEX-fallo-….txt` que deja en Descargas, con el nombre de tu ROM.
+1. Después de instalar VORTEX, reinicia y **espera 5 minutos**, aunque siga en el logo. Si no lo dejas arrancar primero, el archivo sale vacío.
+2. Fíjate dónde se queda: logo de Redmi, animación de la ROM, pantalla negra o bucle.
+3. Entra al recovery (encendido + subir volumen).
+4. Instala `VORTEX-618-sweet-recoger-fallos.zip` **antes** de restaurar nada.
+5. Restaura tu copia de Boot y DTBO y reinicia.
+6. Envía el archivo `VORTEX-fallo-….txt` que deja en Descargas, con el nombre de tu ROM.
 
 ## Si arranca pero algo falla
 
@@ -120,7 +121,7 @@ FinaSU es de sus autores y se publica con licencia GPL-3.0: [código fuente de l
 
 **Go back:** restore your Boot and DTBO backup.
 
-**If it does not boot:** note where it stops, enter recovery, flash `VORTEX-618-sweet-recoger-fallos.zip` (it changes nothing), restore your backup, and send the `VORTEX-fallo-….txt` file from Download with your ROM name.
+**If it does not boot:** after flashing VORTEX, reboot and **wait 5 minutes**, even if it stays on the logo; without a boot attempt the report is empty. Note where it stops, enter recovery, flash `VORTEX-618-sweet-recoger-fallos.zip` (it changes nothing) **before** restoring anything, then restore your backup and send the `VORTEX-fallo-….txt` file from Download with your ROM name.
 
 **Known issues**
 
