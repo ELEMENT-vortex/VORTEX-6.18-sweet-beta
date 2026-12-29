@@ -36,7 +36,7 @@ Las dos llevan el mismo kernel. Todos los cambios desde la 1.0-beta10:
 - **Pantallas táctiles de recambio:** si el chip no contesta, se reinicia, y se aceptan otros modelos. **Falta que lo confirmes.**
 - **Estabilidad:** corregido un cuelgue posible en las líneas que comparten los dos chips táctiles.
 - **Root:** **SUSFS v2.4.0** y **FinaSU 2.2.1** dentro del kernel. Corrige órdenes de root que en la 2.0.2 estaban cambiadas. Instala la app FinaSU de aquí, aunque ya tuvieras una, y **ábrela una vez**.
-- **Instalador, `recoger-fallos.zip` y los `.sh`:** en español y en inglés, y explican cada paso. **`recoger-fallos.zip` y los `.sh` se actualizaron el 28 de diciembre: descárgalos otra vez.** Avisan si el informe va a salir incompleto. Los zips del kernel son los mismos.
+- **Instalador, `recoger-fallos.zip` y los `.sh`:** en español y en inglés, y explican cada paso. **Los `.sh` se actualizaron el 29 de diciembre y `recoger-fallos.zip` el 28: descárgalos otra vez.** El informe añade ahora cómo acabaron los últimos arranques, el reposo, la batería, el calor y qué retrasa el encendido, y avisa si va a salir incompleto. Los zips del kernel son los mismos.
 
 En HyperOS 4.0.100.1, al instalar debe decir «Esta ROM pide SELinux permisivo: se respeta».
 
@@ -116,7 +116,7 @@ FinaSU es de sus autores y se publica con licencia GPL-3.0: [código fuente de l
   - Replacement touch screens: the chip is reset if it does not answer, and other models are accepted, **please confirm**.
   - Stability: fixed a possible crash in the lines shared by the two touch chips.
   - Root: SUSFS v2.4.0 and FinaSU 2.2.1 built in, which fixes root calls that were swapped in 2.0.2. Install the FinaSU app from here, even if you already had one, and open it once.
-  - Installer, log zip and scripts are now in English too, explaining each step. **The log zip and the scripts were updated on December 28: download them again.** They warn you if the report would be incomplete. The kernel zips are the same.
+  - Installer, log zip and scripts are now in English too, explaining each step. **The scripts were updated on December 29 and the log zip on December 28: download them again.** The report now also shows how the last boots ended, sleep, battery, heat and what slows down booting, and it warns you if it would be incomplete. The kernel zips are the same.
 - On HyperOS 4.0.100.1 the installer must say that the ROM asks for permissive SELinux and that it is kept.
 
 **Install:** back up Boot and DTBO → recovery (OrangeFox or TWRP) → Install → the zip for your ROM → reboot and wait 5 minutes. Then install [`FinaSU_v2.2.1_33463-release.apk`](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261228/FinaSU_v2.2.1_33463-release.apk) and open it once. Root is built into the kernel, so **use this APK version and do not update it**. Remove Magisk first.
