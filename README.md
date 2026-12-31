@@ -8,7 +8,7 @@ Kernel **Linux 6.18** (Android GKI `android17-6.18`) en lugar del 4.14 de siempr
 
 | Tu ROM | Archivo | Estado |
 |---|---|---|
-| **AOSP** (LineageOS, RR, crDroid, Evolution X, PixelOS…) y ports con **vendor AOSP** | [**VORTEX-618-sweet-1.0-beta12.zip**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261229/VORTEX-618-sweet-1.0-beta12.zip) | ✅ Instalada y probada en un port de ColorOS (Android 17) con vendor AOSP |
+| **AOSP** (LineageOS, RR, crDroid, Evolution X, PixelOS…) y ports con **vendor AOSP** | [**VORTEX-618-sweet-1.0-beta13.zip**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261230/VORTEX-618-sweet-1.0-beta13.zip) | ✅ Instalada y probada en un port de ColorOS (Android 17) con vendor AOSP |
 | **MIUI, HyperOS** y ports con **vendor de MIUI** | [**VORTEX-618-sweet-1.0-miui-beta4.zip**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261228/VORTEX-618-sweet-1.0-miui-beta4.zip) | 🧪 **Experimental.** La base ya arrancó en HyperOS 4 (Android 17) con vendor de MIUI, con la beta1. La beta4 lleva el mismo kernel que la 1.0-beta11; comprobada en un simulador con HyperOS 4.0.100.1, falta confirmarla en un teléfono |
 
 > Las betas anteriores siguen en [Releases](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases).
@@ -17,10 +17,24 @@ Lo que decide es el **vendor**, no el aspecto del sistema. Si no sabes cuál lle
 
 | Además | |
 |---|---|
-| [**FinaSU_v2.2.1_33463-release.apk**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261229/FinaSU_v2.2.1_33463-release.apk) | App de root. Hace falta en las dos versiones |
-| [VORTEX-618-sweet-recoger-fallos.zip](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261229/VORTEX-618-sweet-recoger-fallos.zip) | Si no arranca: guarda por qué. No cambia nada del teléfono |
-| [test_profundo.sh](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261229/test_profundo.sh) · [test_swet.sh](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261229/test_swet.sh) | Si arranca pero algo falla |
-| [SHA256SUMS.txt](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261229/SHA256SUMS.txt) | Huellas para comprobar la descarga |
+| [**FinaSU_v2.2.1_33463-release.apk**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261230/FinaSU_v2.2.1_33463-release.apk) | App de root. Hace falta en las dos versiones |
+| [VORTEX-618-sweet-recoger-fallos.zip](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261230/VORTEX-618-sweet-recoger-fallos.zip) | Si no arranca: guarda por qué. No cambia nada del teléfono |
+| [test_profundo.sh](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261230/test_profundo.sh) · [test_swet.sh](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261230/test_swet.sh) | Si arranca pero algo falla |
+| [SHA256SUMS.txt](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261230/SHA256SUMS.txt) | Huellas para comprobar la descarga |
+
+## Novedades de la 1.0-beta13 (AOSP)
+
+Todos los cambios desde la 1.0-beta12. La versión de MIUI todavía no los lleva.
+
+- **Pantalla en llamadas:** en ports de ColorOS como el nuestro no se apagaba al acercar el teléfono a la oreja, porque la ROM no encontraba en el kernel si había una llamada. En nuestras pruebas el sensor ya se enciende. **Falta que lo confirmes** con una llamada normal y otra de WhatsApp: mira que la pantalla se apague y que se oiga por los dos lados.
+- **Cargar con el teléfono apagado:** en algunas ROMs salía una batería con «?» y el teléfono se reiniciaba una y otra vez. Corregido. **Falta que lo confirmes.**
+- **Colores a 120 Hz:** vuelven los de fábrica del panel, sin el tono verdoso que se veía en algunas pantallas.
+- **Vídeo:** posible arreglo para cuando deja de reproducir o grabar hasta reiniciar. Si te vuelve a pasar, el registro guarda más datos.
+- **Fluidez:** menos tirones en ROMs como crDroid.
+- **Carga rápida QC3:** admite más corriente, solo con la batería por debajo de 36 °C.
+- **Táctil FocalTech de recambio:** ajuste para que responda siempre al encender la pantalla. **Falta que lo confirmes.**
+- **Base:** Linux 6.18.70.
+- **`test_swet.sh` y `test_profundo.sh`:** avisan si el vídeo se atascó y si tu teléfono lleva otro chip de carga. Descárgalos otra vez.
 
 ## Novedades de la 1.0-beta12 (AOSP)
 
@@ -46,7 +60,7 @@ Las dos llevan el mismo kernel. Todos los cambios desde la 1.0-beta10:
 - **Pantallas táctiles de recambio:** si el chip no contesta, se reinicia, y se aceptan otros modelos. **Falta que lo confirmes.**
 - **Estabilidad:** corregido un cuelgue posible en las líneas que comparten los dos chips táctiles.
 - **Root:** **SUSFS v2.4.0** y **FinaSU 2.2.1** dentro del kernel. Corrige órdenes de root que en la 2.0.2 estaban cambiadas. Instala la app FinaSU de aquí, aunque ya tuvieras una, y **ábrela una vez**.
-- **Instalador, `recoger-fallos.zip` y los `.sh`:** en español y en inglés, y explican cada paso. **Los `.sh` se actualizaron el 29 de diciembre y `recoger-fallos.zip` el 28: descárgalos otra vez.** El informe añade ahora cómo acabaron los últimos arranques, el reposo, la batería, el calor y qué retrasa el encendido, y avisa si va a salir incompleto. Los zips del kernel son los mismos.
+- **Instalador, `recoger-fallos.zip` y los `.sh`:** en español y en inglés, y explican cada paso. **Los `.sh` y `recoger-fallos.zip` se actualizaron el 30 de diciembre: descárgalos otra vez.** El informe añade ahora cómo acabaron los últimos arranques, el reposo, la batería, el calor y qué retrasa el encendido, y avisa si va a salir incompleto. Los zips del kernel son los mismos.
 
 En HyperOS 4.0.100.1, al instalar debe decir «Esta ROM pide SELinux permisivo: se respeta».
 
@@ -90,8 +104,8 @@ Tarda unos 6 minutos y hace una foto y un vídeo corto. No toques el teléfono h
 ## Fallos conocidos
 
 - **Cuelgues y reinicios:** algunos teléfonos todavía pueden congelarse o reiniciarse solos, jugando o con la pantalla apagada. Es lo principal que buscamos. Si se queda congelado, mantén **encendido** unos 7 segundos. Después envía el archivo más reciente de `Descargas/VORTEX-cajanegra/` y di si llevabas el **Bluetooth** encendido y si estaba **cargando**.
+- **1.0-beta12 y anteriores:** en ports de ColorOS la pantalla no se apaga en las llamadas; en algunas ROMs, al cargar apagado sale una batería con «?»; y los colores a 120 Hz pueden verse verdosos. Corregido en la 1.0-beta13, a falta de confirmar las llamadas y la carga.
 - **1.0-beta11 y 1.0-miui-beta4:** las llamadas por la SIM 2 quedan mudas, los colores a 120 Hz pueden verse algo más oscuros o marrones y al salir de 120 Hz puede verse un parpadeo breve. Corregido en la 1.0-beta12; lo de la SIM 2, a falta de confirmarlo.
-- El encendido pierde unos 5 segundos esperando un archivo que el kernel todavía no tiene. Ya lo sabemos.
 - 1.0-beta10 y 1.0-miui-beta3: colores oscuros a 120 Hz, vídeos que se rompen al volver a la app y porcentaje de batería que baja de más. Corregido en la 1.0-beta11 y la 1.0-miui-beta4.
 - 1.0-miui-beta2: no arranca en HyperOS 4.0.100.1. Corregido en la beta3.
 - USB con el PC: a veces se pierde la conexión al minuto de arrancar. Vuelve al quitar y poner el cable o al usar otro puerto.
@@ -113,9 +127,19 @@ FinaSU es de sus autores y se publica con licencia GPL-3.0: [código fuente de l
 
 > ⚠️ **Beta.** It may not boot on your ROM. Back up **Boot** and **DTBO** in recovery first.
 
-- **AOSP ROMs and ports with an AOSP vendor:** [`VORTEX-618-sweet-1.0-beta12.zip`](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261229/VORTEX-618-sweet-1.0-beta12.zip). Tested on a ColorOS port (Android 17) with an AOSP vendor.
+- **AOSP ROMs and ports with an AOSP vendor:** [`VORTEX-618-sweet-1.0-beta13.zip`](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261230/VORTEX-618-sweet-1.0-beta13.zip). Tested on a ColorOS port (Android 17) with an AOSP vendor.
 - **MIUI, HyperOS and ports with a MIUI vendor:** [`VORTEX-618-sweet-1.0-miui-beta4.zip`](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261228/VORTEX-618-sweet-1.0-miui-beta4.zip). **Experimental:** the base has booted on HyperOS 4 (Android 17) with a MIUI vendor (beta1). Beta4 has the same kernel as beta11; checked in a simulator with HyperOS 4.0.100.1, still to be confirmed on a phone.
 - What matters is the **vendor**, not how the system looks.
+- **New in beta13 (AOSP)** (every change since beta12; not in the MIUI version yet):
+  - **Screen during calls:** on ColorOS ports like ours it did not turn off near your ear, because the ROM could not see in the kernel that there was a call. In our tests the sensor now turns on. **Please confirm** with a normal call and a WhatsApp call: check that the screen turns off and that both sides can hear.
+  - **Charging while powered off:** some ROMs showed a battery with a "?" and the phone rebooted over and over. Fixed. **Please confirm.**
+  - **Colours at 120 Hz:** back to the panel's factory colours, without the greenish tint seen on some screens.
+  - **Video:** possible fix for when it stops playing or recording until a reboot. If it happens again, the log saves more data.
+  - **Smoothness:** less stutter on ROMs like crDroid.
+  - **QC3 fast charging:** allows more current, only while the battery is below 36 °C.
+  - **Replacement FocalTech touch screens:** change so that touch always answers when the screen turns on. **Please confirm.**
+  - **Base:** Linux 6.18.70.
+  - **`test_swet.sh` and `test_profundo.sh`:** they tell you if video got stuck and if your phone has another charging chip. Download them again.
 - **New in beta12 (AOSP)** (every change since beta11; not in the MIUI version yet):
   - **Calls on SIM 2:** both sides were silent because its voice channel was missing. **Please confirm** with one call on each SIM.
   - **MicroSD:** fast (UHS-I) cards are much faster: from 21 MB/s to between 50 and 88 on our phone. If a card gives errors, the kernel goes back to the old speed by itself.
@@ -133,10 +157,10 @@ FinaSU es de sus autores y se publica con licencia GPL-3.0: [código fuente de l
   - Replacement touch screens: the chip is reset if it does not answer, and other models are accepted, **please confirm**.
   - Stability: fixed a possible crash in the lines shared by the two touch chips.
   - Root: SUSFS v2.4.0 and FinaSU 2.2.1 built in, which fixes root calls that were swapped in 2.0.2. Install the FinaSU app from here, even if you already had one, and open it once.
-  - Installer, log zip and scripts are now in English too, explaining each step. **The scripts were updated on December 29 and the log zip on December 28: download them again.** The report now also shows how the last boots ended, sleep, battery, heat and what slows down booting, and it warns you if it would be incomplete. The kernel zips are the same.
+  - Installer, log zip and scripts are now in English too, explaining each step. **The scripts and the log zip were updated on December 30: download them again.** The report now also shows how the last boots ended, sleep, battery, heat and what slows down booting, and it warns you if it would be incomplete. The kernel zips are the same.
 - On HyperOS 4.0.100.1 the installer must say that the ROM asks for permissive SELinux and that it is kept.
 
-**Install:** back up Boot and DTBO → recovery (OrangeFox or TWRP) → Install → the zip for your ROM → reboot and wait 5 minutes. Then install [`FinaSU_v2.2.1_33463-release.apk`](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261229/FinaSU_v2.2.1_33463-release.apk) and open it once. Root is built into the kernel, so **use this APK version and do not update it**. Remove Magisk first.
+**Install:** back up Boot and DTBO → recovery (OrangeFox or TWRP) → Install → the zip for your ROM → reboot and wait 5 minutes. Then install [`FinaSU_v2.2.1_33463-release.apk`](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261230/FinaSU_v2.2.1_33463-release.apk) and open it once. Root is built into the kernel, so **use this APK version and do not update it**. Remove Magisk first.
 
 **Go back:** restore your Boot and DTBO backup.
 
@@ -153,8 +177,8 @@ It takes about 6 minutes, one photo and one short video. Do not touch the phone 
 **Known issues**
 
 - **Hangs and reboots:** some phones can still freeze or reboot by themselves, while gaming or with the screen off. If it stays frozen, hold **power** for about 7 seconds. Then send the newest file from `Download/VORTEX-cajanegra/` and tell us whether **Bluetooth** was on and whether it was **charging**.
+- **1.0-beta12 and earlier:** on ColorOS ports the screen does not turn off during calls; on some ROMs, charging while powered off shows a battery with a "?"; and colours at 120 Hz can look greenish. Fixed in 1.0-beta13; calls and charging still need confirming.
 - **1.0-beta11 and 1.0-miui-beta4:** calls on SIM 2 are silent, colours at 120 Hz can look a bit darker or brownish, and leaving 120 Hz may show one short flicker. Fixed in 1.0-beta12; SIM 2 calls still to be confirmed.
-- Booting loses about 5 seconds waiting for a file that the kernel does not have yet. We know about it.
 - USB to a PC may drop about a minute after booting. Replug the cable or use another port.
 - It can run warmer than the 4.14 kernel with the camera or the screen on.
 - Not working: FM radio and "Ok Google" with the screen off. Speakerphone calls may have echo.
