@@ -8,7 +8,7 @@ Kernel **Linux 6.18** (Android GKI `android17-6.18`) en lugar del 4.14 de siempr
 
 | Tu ROM | Archivo | Estado |
 |---|---|---|
-| **AOSP** (LineageOS, RR, crDroid, Evolution X, PixelOS…) y ports con **vendor AOSP** | [**VORTEX-618-sweet-1.0-beta13.zip**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261230/VORTEX-618-sweet-1.0-beta13.zip) | ✅ Instalada y probada en un port de ColorOS (Android 17) con vendor AOSP |
+| **AOSP** (LineageOS, RR, crDroid, Evolution X, PixelOS…) y ports con **vendor AOSP** | [**VORTEX-618-sweet-1.0-beta14.zip**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20270101/VORTEX-618-sweet-1.0-beta14.zip) | ✅ Instalada y probada en un port de ColorOS (Android 17) con vendor AOSP |
 | **MIUI, HyperOS** y ports con **vendor de MIUI** | [**VORTEX-618-sweet-1.0-miui-beta4.zip**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261228/VORTEX-618-sweet-1.0-miui-beta4.zip) | 🧪 **Experimental.** La base ya arrancó en HyperOS 4 (Android 17) con vendor de MIUI, con la beta1. La beta4 lleva el mismo kernel que la 1.0-beta11; comprobada en un simulador con HyperOS 4.0.100.1, falta confirmarla en un teléfono |
 
 > Las betas anteriores siguen en [Releases](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases).
@@ -17,10 +17,23 @@ Lo que decide es el **vendor**, no el aspecto del sistema. Si no sabes cuál lle
 
 | Además | |
 |---|---|
-| [**FinaSU_v2.2.1_33463-release.apk**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261230/FinaSU_v2.2.1_33463-release.apk) | App de root. Hace falta en las dos versiones |
-| [VORTEX-618-sweet-recoger-fallos.zip](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261230/VORTEX-618-sweet-recoger-fallos.zip) | Si no arranca: guarda por qué. No cambia nada del teléfono |
-| [test_profundo.sh](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261230/test_profundo.sh) · [test_swet.sh](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261230/test_swet.sh) | Si arranca pero algo falla |
-| [SHA256SUMS.txt](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261230/SHA256SUMS.txt) | Huellas para comprobar la descarga |
+| [**FinaSU_v2.2.1_33463-release.apk**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20270101/FinaSU_v2.2.1_33463-release.apk) | App de root. Hace falta en las dos versiones |
+| [**VORTEX-Hz-1.4.apk**](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20270101/VORTEX-Hz-1.4.apk) | Botones de Hz y de bypass de carga, e informe para el grupo sin Termux. Necesita root. Para ROMs AOSP y ColorOS |
+| [VORTEX-618-sweet-recoger-fallos.zip](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20270101/VORTEX-618-sweet-recoger-fallos.zip) | Si no arranca: guarda por qué. No cambia nada del teléfono |
+| [test_profundo.sh](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20270101/test_profundo.sh) · [test_swet.sh](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20270101/test_swet.sh) | Si arranca pero algo falla: el informe desde Termux |
+| [SHA256SUMS.txt](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20270101/SHA256SUMS.txt) | Huellas para comprobar la descarga |
+
+## Novedades de la 1.0-beta14 (AOSP)
+
+Todos los cambios desde la 1.0-beta13. La versión de MIUI todavía no los lleva.
+
+- **Más rápido:** compilado con el perfil de optimización de Google. Gana a la 1.0-beta13 en nuestras 12 pruebas de velocidad.
+- **Bypass de carga:** con el cable puesto, el teléfono se alimenta del cargador y la batería ni carga ni se gasta. Se quita solo al desenchufar. **Falta saber si calienta menos jugando:** pruébalo y cuéntanos.
+- **App VORTEX Hz 1.4:** botones de **60/90/120 Hz** y de **bypass** para el centro de control, y **«Informe para el grupo»**, que crea el `.txt` y lo envía sin usar Termux. Necesita root. En una ROM AOSP aún no se ha probado: dinos si te va.
+- **Menos consumo:** un 9 % menos al mover la pantalla en nuestra prueba, y el servicio de sonido ya no gasta procesador en segundo plano.
+- **Sensor de proximidad en ColorOS 17.0.2:** no daba datos. Corregido. **Falta que lo confirmes** con una llamada normal y otra de WhatsApp: mira que la pantalla se apague y que se oiga por los dos lados.
+- **Teléfonos de 6 GB:** si la «Ampliación de RAM» de tu ROM deja menos memoria comprimida que VORTEX, se añade la que falta. **Falta que lo confirmes.**
+- **`test_swet.sh` y `test_profundo.sh`:** el informe añade el bypass, el sensor de proximidad y la memoria ampliada. Descárgalos otra vez.
 
 ## Novedades de la 1.0-beta13 (AOSP)
 
@@ -93,7 +106,9 @@ Si en el recovery dice que el intento duró pocos segundos y lo apagaste tú, re
 
 ## Si arranca pero algo falla
 
-Copia los dos `.sh` en Descargas. En Termux, con root:
+**Lo más fácil:** app **VORTEX Hz** → «Informe para el grupo» → «Crear informe» → «Enviar informe». Tarda 1 o 2 minutos.
+
+**Prueba profunda**, si falla la cámara, el vídeo, el WiFi o la batería: copia los dos `.sh` en Descargas. En Termux, con root:
 
 ```
 su -c sh /sdcard/Download/test_profundo.sh "lo que falló"
@@ -104,6 +119,7 @@ Tarda unos 6 minutos y hace una foto y un vídeo corto. No toques el teléfono h
 ## Fallos conocidos
 
 - **Cuelgues y reinicios:** algunos teléfonos todavía pueden congelarse o reiniciarse solos, jugando o con la pantalla apagada. Es lo principal que buscamos. Si se queda congelado, mantén **encendido** unos 7 segundos. Después envía el archivo más reciente de `Descargas/VORTEX-cajanegra/` y di si llevabas el **Bluetooth** encendido y si estaba **cargando**.
+- **1.0-beta13 y anteriores:** en ColorOS 17.0.2 el sensor de proximidad no da datos y la pantalla no se apaga en las llamadas. Corregido en la 1.0-beta14, a falta de confirmarlo.
 - **1.0-beta12 y anteriores:** en ports de ColorOS la pantalla no se apaga en las llamadas; en algunas ROMs, al cargar apagado sale una batería con «?»; y los colores a 120 Hz pueden verse verdosos. Corregido en la 1.0-beta13, a falta de confirmar las llamadas y la carga.
 - **1.0-beta11 y 1.0-miui-beta4:** las llamadas por la SIM 2 quedan mudas, los colores a 120 Hz pueden verse algo más oscuros o marrones y al salir de 120 Hz puede verse un parpadeo breve. Corregido en la 1.0-beta12; lo de la SIM 2, a falta de confirmarlo.
 - 1.0-beta10 y 1.0-miui-beta3: colores oscuros a 120 Hz, vídeos que se rompen al volver a la app y porcentaje de batería que baja de más. Corregido en la 1.0-beta11 y la 1.0-miui-beta4.
@@ -127,9 +143,17 @@ FinaSU es de sus autores y se publica con licencia GPL-3.0: [código fuente de l
 
 > ⚠️ **Beta.** It may not boot on your ROM. Back up **Boot** and **DTBO** in recovery first.
 
-- **AOSP ROMs and ports with an AOSP vendor:** [`VORTEX-618-sweet-1.0-beta13.zip`](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261230/VORTEX-618-sweet-1.0-beta13.zip). Tested on a ColorOS port (Android 17) with an AOSP vendor.
+- **AOSP ROMs and ports with an AOSP vendor:** [`VORTEX-618-sweet-1.0-beta14.zip`](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20270101/VORTEX-618-sweet-1.0-beta14.zip). Tested on a ColorOS port (Android 17) with an AOSP vendor.
 - **MIUI, HyperOS and ports with a MIUI vendor:** [`VORTEX-618-sweet-1.0-miui-beta4.zip`](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261228/VORTEX-618-sweet-1.0-miui-beta4.zip). **Experimental:** the base has booted on HyperOS 4 (Android 17) with a MIUI vendor (beta1). Beta4 has the same kernel as beta11; checked in a simulator with HyperOS 4.0.100.1, still to be confirmed on a phone.
 - What matters is the **vendor**, not how the system looks.
+- **New in beta14 (AOSP)** (every change since beta13; not in the MIUI version yet):
+  - **Faster:** built with Google's optimization profile. It beats 1.0-beta13 in our 12 speed tests.
+  - **Charging bypass:** while plugged in, the phone runs from the charger and the battery neither charges nor drains. It turns off by itself when you unplug. **We still do not know if it runs cooler while gaming:** try it and tell us.
+  - **VORTEX Hz 1.4 app:** **60/90/120 Hz** and **bypass** buttons for quick settings, and **"Report for the group"**, which creates the `.txt` and sends it without Termux. Needs root. Not tested on an AOSP ROM yet: tell us if it works for you.
+  - **Lower power use:** 9% less while moving the screen in our test, and the audio service no longer uses CPU in the background.
+  - **Proximity sensor on ColorOS 17.0.2:** it gave no data. Fixed. **Please confirm** with a normal call and a WhatsApp call: check that the screen turns off and that both sides can hear.
+  - **6 GB phones:** if your ROM's RAM expansion leaves less compressed memory than VORTEX would, the missing part is added. **Please confirm.**
+  - **`test_swet.sh` and `test_profundo.sh`:** the report now shows the bypass, the proximity sensor and the added memory. Download them again.
 - **New in beta13 (AOSP)** (every change since beta12; not in the MIUI version yet):
   - **Screen during calls:** on ColorOS ports like ours it did not turn off near your ear, because the ROM could not see in the kernel that there was a call. In our tests the sensor now turns on. **Please confirm** with a normal call and a WhatsApp call: check that the screen turns off and that both sides can hear.
   - **Charging while powered off:** some ROMs showed a battery with a "?" and the phone rebooted over and over. Fixed. **Please confirm.**
@@ -160,13 +184,13 @@ FinaSU es de sus autores y se publica con licencia GPL-3.0: [código fuente de l
   - Installer, log zip and scripts are now in English too, explaining each step. **The scripts and the log zip were updated on December 30: download them again.** The report now also shows how the last boots ended, sleep, battery, heat and what slows down booting, and it warns you if it would be incomplete. The kernel zips are the same.
 - On HyperOS 4.0.100.1 the installer must say that the ROM asks for permissive SELinux and that it is kept.
 
-**Install:** back up Boot and DTBO → recovery (OrangeFox or TWRP) → Install → the zip for your ROM → reboot and wait 5 minutes. Then install [`FinaSU_v2.2.1_33463-release.apk`](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20261230/FinaSU_v2.2.1_33463-release.apk) and open it once. Root is built into the kernel, so **use this APK version and do not update it**. Remove Magisk first.
+**Install:** back up Boot and DTBO → recovery (OrangeFox or TWRP) → Install → the zip for your ROM → reboot and wait 5 minutes. Then install [`FinaSU_v2.2.1_33463-release.apk`](https://github.com/ELEMENT-vortex/VORTEX-6.18-sweet-beta/releases/download/beta-20270101/FinaSU_v2.2.1_33463-release.apk) and open it once. Root is built into the kernel, so **use this APK version and do not update it**. Remove Magisk first.
 
 **Go back:** restore your Boot and DTBO backup.
 
 **If it does not boot:** after flashing VORTEX, reboot and **wait 5 minutes**, even if it stays on the logo; without a boot attempt the report is empty. Note where it stops, enter recovery, flash `VORTEX-618-sweet-recoger-fallos.zip` (it changes nothing) **before** restoring anything, then restore your backup and send the `VORTEX-fallo-….txt` file from Download with your ROM name to the [group](https://t.me/VortexKernelSweet), topic **Bug reports**. If the recovery says that the attempt lasted only a few seconds and you turned the phone off yourself, try again and wait.
 
-**If it boots but something fails:** copy `test_profundo.sh` to Download and run it in Termux with root:
+**If it boots but something fails:** the easiest way is the **VORTEX Hz** app → "Report for the group" → "Create report" → "Send report" (1 or 2 minutes). For a deep test (camera, video, WiFi or battery), copy `test_profundo.sh` to Download and run it in Termux with root:
 
 ```
 su -c sh /sdcard/Download/test_profundo.sh "what failed"
@@ -177,6 +201,7 @@ It takes about 6 minutes, one photo and one short video. Do not touch the phone 
 **Known issues**
 
 - **Hangs and reboots:** some phones can still freeze or reboot by themselves, while gaming or with the screen off. If it stays frozen, hold **power** for about 7 seconds. Then send the newest file from `Download/VORTEX-cajanegra/` and tell us whether **Bluetooth** was on and whether it was **charging**.
+- **1.0-beta13 and earlier:** on ColorOS 17.0.2 the proximity sensor gives no data and the screen does not turn off during calls. Fixed in 1.0-beta14, still to be confirmed.
 - **1.0-beta12 and earlier:** on ColorOS ports the screen does not turn off during calls; on some ROMs, charging while powered off shows a battery with a "?"; and colours at 120 Hz can look greenish. Fixed in 1.0-beta13; calls and charging still need confirming.
 - **1.0-beta11 and 1.0-miui-beta4:** calls on SIM 2 are silent, colours at 120 Hz can look a bit darker or brownish, and leaving 120 Hz may show one short flicker. Fixed in 1.0-beta12; SIM 2 calls still to be confirmed.
 - USB to a PC may drop about a minute after booting. Replug the cable or use another port.
